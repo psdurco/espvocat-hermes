@@ -1,5 +1,24 @@
 # ESPVOCAT Hermes Bridge
 
+[![Stars](https://img.shields.io/github/stars/psdurco/espvocat-hermes?style=for-the-badge&logo=github&label=Stars&color=1f6feb)](https://github.com/psdurco/espvocat-hermes/stargazers)
+[![Forks](https://img.shields.io/github/forks/psdurco/espvocat-hermes?style=for-the-badge&logo=git&label=Forks&color=2ea043)](https://github.com/psdurco/espvocat-hermes/forks)
+[![Issues](https://img.shields.io/github/issues/psdurco/espvocat-hermes?style=for-the-badge&label=Issues&color=fb8c00)](https://github.com/psdurco/espvocat-hermes/issues)
+[![Last commit](https://img.shields.io/github/last-commit/psdurco/espvocat-hermes?style=for-the-badge&logo=git&label=Last%20commit&color=007ec6)](https://github.com/psdurco/espvocat-hermes/commits/main)
+[![License](https://img.shields.io/github/license/psdurco/espvocat-hermes?style=for-the-badge&label=License&color=brightgreen)](LICENSE)
+
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Hermes Agent](https://img.shields.io/badge/Agent-Hermes%20CLI-7c3aed?style=for-the-badge)](https://hermes-agent.nousresearch.com/docs)
+[![Nous Research](https://img.shields.io/badge/Nous%20Research-Hermes-111827?style=for-the-badge)](https://nousresearch.com/)
+[![STT](https://img.shields.io/badge/STT-whisper.cpp-ffb300?style=for-the-badge)](https://github.com/ggml-org/whisper.cpp)
+[![XTTS-v2](https://img.shields.io/badge/TTS-XTTS--v2%20%C2%B7%20CUDA-76b900?style=for-the-badge&logo=nvidia&logoColor=white)](https://github.com/coqui-ai/TTS)
+[![Kokoro](https://img.shields.io/badge/TTS-Kokoro%20%C2%B7%20Piper-ff6f61?style=for-the-badge)](https://huggingface.co/hexgrad/Kokoro-82M) [![Piper](https://img.shields.io/badge/TTS-Piper-3b82f6?style=for-the-badge)](https://github.com/rhasspy/piper)
+![Opus](https://img.shields.io/badge/Audio-Opus%2016%2F24%20kHz-1f6feb?style=for-the-badge)
+[![ESP-VoCat](https://img.shields.io/badge/Device-ESP--VoCat%20%C2%B7%20ESP32--S3-e7352c?style=for-the-badge&logo=espressif&logoColor=white)](https://www.espressif.com/)
+![Local](https://img.shields.io/badge/100%25%20Local-No%20Cloud-2ea043?style=for-the-badge)
+[![Linux](https://img.shields.io/badge/Server-Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://www.kernel.org/)
+![Made in Brazil](https://img.shields.io/badge/Made%20in-Brazil-009c3b?style=for-the-badge)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-ff69b4?style=for-the-badge)](https://github.com/psdurco/espvocat-hermes/pulls)
+
 Turn an **ESP-VoCat** (ESP32-S3 voice kit with a round touch screen) into a local,
 always-listening voice assistant powered by the [Hermes](https://hermes-agent.nousresearch.com/docs)
 CLI agent running on your own PC/GPU — no cloud voice APIs, no API keys.
