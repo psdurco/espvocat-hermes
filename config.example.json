@@ -1,0 +1,43 @@
+{
+  "_comment": "Copy to config.local.json and edit. No secrets are stored here (token is optional and LAN-only).",
+  "host": "0.0.0.0",
+  "port": 8003,
+  "token": "",
+  "timezone_offset": -180,
+
+  "opus_bitrate": 48000,
+
+  "whisper_bin_dir": "vendor/whisper.cpp/build/bin",
+  "whisper_model": "vendor/models/ggml-large-v3-turbo.bin",
+  "whisper_port": 8123,
+  "whisper_threads": 4,
+
+  "tts_engine": "xtts",
+  "xtts_endpoint": "http://127.0.0.1:8124",
+  "xtts_speaker_wav": "vendor/xtts/ref_voice.wav",
+  "xtts_language": "pt",
+  "xtts_timeout": 90.0,
+  "xtts_pitch": 1.0,
+  "xtts_speed": 1.0,
+  "xtts_temperature": 0.75,
+
+  "kokoro_model": "vendor/kokoro/kokoro-v1.0.onnx",
+  "kokoro_voices": "vendor/kokoro/voices-v1.0.bin",
+  "kokoro_voice": "pf_dora",
+  "kokoro_speed": 0.95,
+  "kokoro_pitch": 1.06,
+  "kokoro_lang": "pt-br",
+
+  "piper_bin_dir": "vendor/piper",
+  "piper_voice": "vendor/voices/pt_BR-edresson-low.onnx",
+
+  "agent_session": "espvocat",
+  "hermes_bin": "hermes",
+  "agent_model": "",
+  "agent_timeout": 180.0,
+
+  "turn_log": "data/turns.jsonl",
+  "sentence_gap": 0.18,
+  "tts_tail_silence_s": 0.16,
+  "wake_followup_s": 45.0
+}

@@ -1,0 +1,5 @@
+numpy
+num2words
+pyserial
+kokoro-onnx
+edge-tts

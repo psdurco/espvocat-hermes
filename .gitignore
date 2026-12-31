@@ -1,0 +1,26 @@
+# runtime / local data (never commit)
+data/*
+!data/test/
+config.local.json
+*.log
+*.wav.bak
+turns.jsonl
+settings.json
+
+# models, binaries, venvs
+vendor/
+.venv/
+.venv-xtts/
+sdk/
+firmware-src/
+espvocat-firmware-hermes/
+
+# python
+__pycache__/
+*.pyc
+*.egg-info/
+
+# editors / OS
+.DS_Store
+.vscode/
+.idea/
