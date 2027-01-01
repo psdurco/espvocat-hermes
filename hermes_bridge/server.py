@@ -570,6 +570,40 @@ class Session:
             if self.server_wake:
                 # toque na tela ("toque") ou wake word: abre a janela de conversa
                 self._awake_until = time.time() + self._wake_window
+                # toque na tela = wake word: mesma saudação falada, sem precisar
+                # falar nada depois (ex.: "Oi! Pode falar.").
+                self._start_wake_ack(wake_text)
+
+    def _wake_ack(self, wake_text: str, turn: int) -> None:
+        try:
+            ack = random.choice(getattr(self.bridge, "wake_acks", None) or i18n.wake_acks())
+            log.info("[%s] wake word (%s); respondendo %r", self.session_id, wake_text, ack)
+            if not self.begin_speech("happy", turn):
+                return
+            with self._speak_lock:
+                self.utter([ack], turn)
+            self.end_speech(turn)
+        except Exception as exc:  # noqa: BLE001
+            log.exception("[%s] wake ack error: %s", self.session_id, exc)
+        finally:
+            if not self._closed.is_set():
+                self.detector.reset()
+                self.barge_detector.reset()
+                self.barge_capturing = False
+                self.last_audio = 0.0
+                self.listening = True
+
+    def _start_wake_ack(self, wake_text: str) -> None:
+        if self._closed.is_set() or self.interjecting:
+            return
+        if self.worker and self.worker.is_alive():
+            return
+        self._turn += 1
+        turn = self._turn
+        self.listening = False
+        self.worker = threading.Thread(target=self._wake_ack, args=(wake_text, turn),
+                                       name="wake-ack", daemon=True)
+        self.worker.start()
 
     def on_audio(self, payload: bytes) -> None:
         self.last_audio = time.time()
