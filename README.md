@@ -121,11 +121,11 @@ Full walk-through (≈10 minutes):
    Wi-Fi) it opens `Xiaozhi-XXXX` and a QR code; scan it, open
    `http://192.168.4.1` and pick your 2.4 GHz network. The device reboots into
    idle, connects to the bridge and the ring/eyes come up.
-4. **Talk** — say **"Oi Hermes"** or tap the screen once, then speak. Follow-up
-   questions work without repeating the wake word for 45 s (or until you say
-   "tchau"/goodbye or hang up with a tap). Say "tchau" (or "goodbye", "adiós",
-   "再见" — depending on the language) to end the session; the microphone stays
-   off until the next tap.
+4. **Talk** — say **"Oi Hermes"** (the wake word is the main way to talk) or
+   tap the screen once. Follow-up questions work without repeating the wake
+   word for 45 s. Say "tchau" (or "goodbye", "adiós", "再见" — depending on the
+   language) to end the exchange; the device goes back to listening for the
+   wake word by itself (no tap needed).
 5. **Adjust** — drag the turquoise volume bar below the eyes; double-tap for the
    menu (brightness, status, network, firmware version, language, Wi-Fi setup).
 
