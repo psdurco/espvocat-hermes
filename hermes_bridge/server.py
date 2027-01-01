@@ -481,8 +481,16 @@ class Session:
             if state in ("start", "detect"):
                 self.start_listening(msg.get("text") or "", msg.get("mode") or "")
             elif state == "stop":
-                if self.listening:
-                    self.finish_utterance(reason="device-stop")
+                # toque para encerrar (ou parada manual): descarta o que estava
+                # sendo ouvido e fecha a janela de conversa; a wake word continua
+                # valendo (o microfone do aparelho nunca é desligado)
+                self.listening = False
+                self.detector.reset()
+                self.barge_detector.reset()
+                self.barge_capturing = False
+                self.last_audio = 0.0
+                if self.server_wake:
+                    self._awake_until = 0.0
         elif mtype == "abort":
             log.info("[%s] abort (%s)", self.session_id, msg.get("reason"))
             self.abort_playback()
@@ -568,42 +576,10 @@ class Session:
         if wake_text:
             log.info("[%s] wake word: %s", self.session_id, wake_text)
             if self.server_wake:
-                # toque na tela ("toque") ou wake word: abre a janela de conversa
+                # toque na tela ("toque") ou wake word: abre a janela de conversa.
+                # O toque não fala nada — o aparelho já dá o bip e o VU; quem
+                # responde é o usuário, falando em seguida.
                 self._awake_until = time.time() + self._wake_window
-                # toque na tela = wake word: mesma saudação falada, sem precisar
-                # falar nada depois (ex.: "Oi! Pode falar.").
-                self._start_wake_ack(wake_text)
-
-    def _wake_ack(self, wake_text: str, turn: int) -> None:
-        try:
-            ack = random.choice(getattr(self.bridge, "wake_acks", None) or i18n.wake_acks())
-            log.info("[%s] wake word (%s); respondendo %r", self.session_id, wake_text, ack)
-            if not self.begin_speech("happy", turn):
-                return
-            with self._speak_lock:
-                self.utter([ack], turn)
-            self.end_speech(turn)
-        except Exception as exc:  # noqa: BLE001
-            log.exception("[%s] wake ack error: %s", self.session_id, exc)
-        finally:
-            if not self._closed.is_set():
-                self.detector.reset()
-                self.barge_detector.reset()
-                self.barge_capturing = False
-                self.last_audio = 0.0
-                self.listening = True
-
-    def _start_wake_ack(self, wake_text: str) -> None:
-        if self._closed.is_set() or self.interjecting:
-            return
-        if self.worker and self.worker.is_alive():
-            return
-        self._turn += 1
-        turn = self._turn
-        self.listening = False
-        self.worker = threading.Thread(target=self._wake_ack, args=(wake_text, turn),
-                                       name="wake-ack", daemon=True)
-        self.worker.start()
 
     def on_audio(self, payload: bytes) -> None:
         self.last_audio = time.time()
